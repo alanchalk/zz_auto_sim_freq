@@ -4,8 +4,7 @@
 .httr-oauth
 .DS_Store
 .quarto
-# data-raw: track scripts, ignore large source files
-/data-raw/*.xlsx
+# data-raw: track scripts and small input files, ignore large source files
 /data-raw/*.csv
 /data-raw/*.zip
 # data: too large for git (335MB)
