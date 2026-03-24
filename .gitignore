@@ -1,0 +1,16 @@
+.Rproj.user
+.Rhistory
+.Rdata
+.httr-oauth
+.DS_Store
+.quarto
+# data-raw: track scripts, ignore large source files
+/data-raw/*.xlsx
+/data-raw/*.csv
+/data-raw/*.zip
+# data: too large for git (335MB)
+/data/
+inst/doc
+/doc/
+/Meta/
+*.Rproj

@@ -1,0 +1,16 @@
+Package: zz.auto.sim.freq
+Title: Simulated Auto Insurance Frequency Data with Ground Truth
+Version: 0.1.0
+Authors@R:
+    person("Alan", "Chalk", , "alanchalk@gmail.com", role = c("aut", "cre"))
+Description: Simulated auto insurance frequency data with known ground truth
+    relativities. 1M rows with age, gender, correlated and uncorrelated noise
+    features, and Poisson-simulated claim counts. Designed for teaching GLM
+    model selection and performance metric evaluation.
+License: MIT
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 2.10)
+LazyData: true
