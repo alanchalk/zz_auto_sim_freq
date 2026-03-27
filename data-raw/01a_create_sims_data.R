@@ -5,12 +5,11 @@ library(data.table)
 library(openxlsx)
 
 dirRoot <- getwd()
-dirIntermediateData <- file.path(dirRoot, 'IntermediateData')
+dirRawData          <- file.path(dirRoot, 'data-raw')
 dirRCode            <- file.path(dirRoot, 'RCode')
 dirRFunctions       <- file.path(dirRoot, 'RFunctions')
-dirRawData          <- file.path('..', 'RawData')
 dirROutput          <- file.path(dirRoot, 'ROutput') 
-dirRData            <- file.path(dirRoot, 'RData') 
+dirRData            <- file.path(dirRoot, 'data')
 dirSASData          <- 'D:/Data/SAS Data' 
 
 n <- 1000000
@@ -20,7 +19,7 @@ folds <- 10
 intercept_freq <- 0.05
 intercept_sev <- 500
 
-dt_age <- openxlsx::read.xlsx(file.path(dir_intermediate, 'sim_profiles.xlsx'), 
+dt_age <- openxlsx::read.xlsx(file.path(dirRawData, 'sim_profiles.xlsx'), 
                               sheet = 'age')
 setDT(dt_age)
 dt_age[, n_obs := round(ex * n, 0)]
@@ -179,15 +178,40 @@ dt_sims[, incurred := mapply(function(nu_cl, gt_sev) {
   sum(rgamma(nu_cl, shape = 1, scale = gt_sev))
 }, nu_cl, gt_sev)]
 
-dt_sims[nu_cl > 0, incurred]
-#cor(dt_sims$incurred, dt_sims$noncor_1)
-#cor(dt_sims$incurred, dt_sims$noncor_2)
+# sum(dt_sims$incurred) # 36973960
+#cor(dt_sims$incurred, dt_sims$noncor_1) # 0.1017042
+#cor(dt_sims$incurred, dt_sims$noncor_2) # -0.0004728101
 
 
 #-------------------------------------------------------------------------------
 # save the data
 
-save(dt_sims, file=file.path(dir_rdata, 'dt_sims.RData'))
+# Original file for CAS monograph
+#save(dt_sims, file=file.path(dirRData, 'dt_sims.RData'))
+#load(file=file.path(dirRData, 'dt_sims.rda'))
+#sum(dt_sims$incurred) # 36978268 - not the same
+#cor(dt_sims$incurred, dt_sims$noncor_1) # 0.1025651 not the same
+#cor(dt_sims$incurred, dt_sims$noncor_2) # -9.659408e-05 not the same
+
+# Updated save for S3 bucket
+save(dt_sims, file=file.path(dirRData, 'dt_sims_1m.rda'))
+
+set.seed(2024)
+dt_sims <- dt_sims[sample(dim(dt_sims)[1], 10000, replace = FALSE),]
+save(dt_sims, file=file.path(dirRData, 'dt_sims_10k.rda'))
+
+
+
+
+#-------------------------------------------------------------------------------
+# create 100k subset exactly the same used in CAS monograph 
+
+dt_sims <- load(file=file.path(dirRData, 'dt_sims.RData'))
+set.seed(2024)
+dt_sims100k <- dt_all[sample(dim(dt_all)[1], 10000, replace = FALSE),]
+save(dt_sims100k, file=file.path(dirRData, 'dt_sims100k.RData'))
+
+
 
 #-------------------------------------------------------------------------------
 # graph

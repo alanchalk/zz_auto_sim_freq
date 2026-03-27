@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/axc/Library/CloudStorage/Dropbox/MachineLearning/yoir/org/datasets/**)"
+    ]
+  }
+}
